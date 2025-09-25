@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Treino</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .treino {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      margin: 0 auto 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    input[type="time"] {
+      font-size: 16px;
+      padding: 5px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #2b7cff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:disabled {
+      background: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Meu Treino</h1>
+
+  <div class="treino">
+    <h2 id="treinoDoDia"></h2>
+    <p id="detalhes"></p>
+  </div>
+
+  <h3>Defina o horário para lembrar:</h3>
+  <input type="time" id="hora">
+  <button id="btn">Agendar Lembrete</button>
+
+  <script>
+    // função para saber o treino do dia
+    function getTreinoDoDia() {
+      const day = new Date().getDay(); // 0=domingo
+      if (day === 1 || day === 5) return {nome:'Dia A – Full Body HIIT', detalhes:'Polichinelo, Agachamento com salto, Flexão de braço, Prancha, Burpee'};
+      if (day === 2 || day === 6) return {nome:'Dia B – Core + Cardio', detalhes:'Mountain climbers, Abdominal bike, Prancha lateral, Corrida no lugar, Abdominal supra, Ponte glúteo'};
+      if (day === 4) return {nome:'Dia C – Força/Resistência', detalhes:'Agachamento sumô, Afundo alternado, Flexão de braço, Tríceps no banco, Elevação de quadril, Prancha 45s'};
+      return {nome:'Descanso ou Caminhada', detalhes:'Aproveite para caminhar 30 minutos'};
+    }
+
+    const treino = getTreinoDoDia();
+    document.getElementById('treinoDoDia').innerText = treino.nome;
+    document.getElementById('detalhes').innerText = treino.detalhes;
+
+    let horarioEscolhido = null;
+
+    document.getElementById('btn').addEventListener('click', () => {
+      const horaInput = document.getElementById('hora').value;
+      if (!horaInput) return alert('Escolha um horário');
+
+      horarioEscolhido = horaInput;
+      alert(`Lembrete configurado para ${horarioEscolhido}`);
+    });
+
+    // checa o horário a cada 30 segundos
+    setInterval(() => {
+      if (!horarioEscolhido) return;
+      const agora = new Date();
+      const [h, m] = horarioEscolhido.split(':').map(Number);
+      if (agora.getHours() === h && agora.getMinutes() === m && agora.getSeconds() < 30) {
+        alert('Hora do treino! ' + treino.nome);
+      }
+    }, 30000);
+  </script>
+
+</body>
+</html>
